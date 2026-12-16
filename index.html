@@ -27,38 +27,53 @@
   <link rel="stylesheet" href="academic.min.fb.css">
    <link rel="alternate" href="/index.xml" type="application/rss+xml" title="">
    
+<style>
+  /* Tech-stack pills */
+  .tech-tags { margin: 0.4rem 0 0.2rem; }
+  .tech-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.55rem;
+    margin: 0 0.25rem 0.3rem 0;
+    border: 1px solid #ced4da;
+    border-radius: 999px;
+    color: #495057;
+    background: #f8f9fa;
+  }
+  /* Status badges */
+  .status-badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    margin-left: 0.4rem;
+    border-radius: 4px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .status-stable  { background: #d1e7dd; color: #0f5132; }
+  .status-active  { background: #fff3cd; color: #664d03; }
+  .status-collab  { background: #cfe2ff; color: #084298; }
+  /* Small role / scope line */
+  .sw-note { font-size: 0.85rem; color: #6c757d; font-style: italic; margin-top: 0.2rem; }
+</style>
 
+  
   <link rel="manifest" href="/index.xml">
   
   <!--link rel="icon" type="image/png" href="/img/icon-32.png">
-  <link rel="apple-touch-icon" type="image/png" href="/img/icon-192.png"-->
 
   <!--link rel="canonical" href="/"-->
+
+
   
   <meta name="theme-color" content="#33B38D">
 
       <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <script>
-        // Function to retrieve visitor count from local storage
-        function retrieveVisitorCount() {
-            var count = localStorage.getItem('visitorCount');
-            return count ? parseInt(count) : 0;
-        }
 
-        // Function to update visitor count
-        function updateVisitorCount() {
-            var count = retrieveVisitorCount();
-            count++;
-            localStorage.setItem('visitorCount', count);
-            document.getElementById('visitorCount').innerText = count;
-        }
-
-        // Call updateVisitorCount() when the page loads
-        updateVisitorCount();
-    </script>
-
+  <link rel="apple-touch-icon" type="image/png" href="/img/icon-192.png"-->
   </head>
 
 <body id="top" data-spy="scroll" data-offset="70" data-bs-target="#navbar-main" >
@@ -520,39 +535,139 @@
 </div>
 
   </section>
+  <section id="software" class="home-section wg-portfolio">
+    <div class="container">
+<div class="row">
+  <div class="col-xs-12 col-md-4 section-heading">
+    <h1>Software</h1>
+  </div>
 
-<style>
-  /* Tech-stack pills */
-  .tech-tags { margin: 0.4rem 0 0.2rem; }
-  .tech-tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    padding: 0.15rem 0.55rem;
-    margin: 0 0.25rem 0.3rem 0;
-    border: 1px solid #ced4da;
-    border-radius: 999px;
-    color: #495057;
-    background: #f8f9fa;
-  }
-  /* Status badges */
-  .status-badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.15rem 0.5rem;
-    margin-left: 0.4rem;
-    border-radius: 4px;
-    vertical-align: middle;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-  }
-  .status-stable  { background: #d1e7dd; color: #0f5132; }
-  .status-active  { background: #fff3cd; color: #664d03; }
-  .status-collab  { background: #cfe2ff; color: #084298; }
-  /* Small role / scope line */
-  .sw-note { font-size: 0.85rem; color: #6c757d; font-style: italic; margin-top: 0.2rem; }
-</style>
+  <div class="col-xs-12 col-md-8">
+    <div class="isotope projects-container row js-layout-row ">
 
+<!-- ========== 1. Mobility package ========== -->
+<div class="col-12 isotope-item js-id-software js-id-include">
+<div class="media stream-item" itemscope itemtype="http://schema.org/SoftwareSourceCode">
+  <div class="media-body">
+
+    <h3 class="article-title mb-0 mt-0" itemprop="name">
+      Polymer Mobility Calculator
+      <span class="status-badge status-collab">Collaborative</span>
+    </h3>
+
+    <div class="article-style" itemprop="description">
+      Computes charge carrier mobility of polymers from energetic disorder and reorganisation energy.
+    </div>
+
+    <div class="sw-note">Co-developed with [Collaborator Name]; I built [your contribution].</div>
+
+    <div class="tech-tags">
+      <span class="tech-tag">Python</span>
+      <span class="tech-tag">NumPy</span>
+      <span class="tech-tag">Monte Carlo</span>
+    </div>
+
+    <div class="btn-links">
+      <a class="btn btn-outline-primary my-1 mr-1 " href="mobilitycode.html" target="_blank" rel="noopener">
+        Synopsis
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1 " href="https://github.com/kalyanipatrikar/liverpool_code_project" target="_blank" rel="noopener" itemprop="codeRepository">
+        <i class="fa-brands fa-github"></i> Package
+      </a>
+    </div>
+  </div>
+
+  <div class="ml-3">
+    <img src="SW_mobility.png" itemprop="image" alt="Mobility package schematic">
+  </div>
+</div>
+</div>
+
+<!-- ========== 2. Multiscale NFA pipeline ========== -->
+<div class="col-12 isotope-item js-id-software js-id-include">
+<div class="media stream-item" itemscope itemtype="http://schema.org/SoftwareSourceCode">
+  <div class="media-body">
+
+    <h3 class="article-title mb-0 mt-0" itemprop="name">
+      Multiscale Pipeline: Molecule to Mobility
+      <span class="status-badge status-active">In Development</span>
+    </h3>
+
+    <div class="article-style" itemprop="description">
+      Automated pipeline from molecular structure through quantum chemistry and kinetic Monte Carlo to device-level transport in non-fullerene acceptors.
+    </div>
+
+    <div class="sw-note">Currently supports AQx2; being extended to general NFAs.</div>
+
+    <div class="tech-tags">
+      <span class="tech-tag">Python</span>
+      <span class="tech-tag">Kinetic Monte Carlo</span>
+      <span class="tech-tag">DFT</span>
+      <span class="tech-tag">Bash</span>
+    </div>
+
+    <div class="btn-links">
+      <a class="btn btn-outline-primary my-1 mr-1 " href="kmccode.html" target="_blank" rel="noopener">
+        Synopsis
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1 " href="https://github.com/kalyanipatrikar/kmc_bhj" target="_blank" rel="noopener" itemprop="codeRepository">
+        <i class="fa-brands fa-github"></i> Code
+      </a>
+    </div>
+  </div>
+
+  <div class="ml-3">
+    <img src="SW_kmc.png" itemprop="image" alt="Multiscale pipeline schematic">
+  </div>
+</div>
+</div>
+
+<!-- ========== 3. GNN ========== -->
+<div class="col-12 isotope-item js-id-software js-id-include">
+<div class="media stream-item" itemscope itemtype="http://schema.org/SoftwareSourceCode">
+  <div class="media-body">
+
+    <h3 class="article-title mb-0 mt-0" itemprop="name">
+      Graph Neural Network for Molecular Properties
+      <span class="status-badge status-stable">Stable</span>
+    </h3>
+
+    <div class="article-style" itemprop="description">
+      Predicts electronic and optical properties of molecules from SMILES, with notebooks for featurisation, training and testing.
+    </div>
+
+    <div class="tech-tags">
+      <span class="tech-tag">Python</span>
+      <span class="tech-tag">PyTorch</span>
+      <span class="tech-tag">RDKit</span>
+      <span class="tech-tag">Jupyter</span>
+    </div>
+
+    <div class="btn-links">
+      <a class="btn btn-outline-primary my-1 mr-1 " href="gnncode.html" target="_blank" rel="noopener">
+        Synopsis
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1 " href="https://github.com/kalyanipatrikar/GNN_molecules" target="_blank" rel="noopener" itemprop="codeRepository">
+        <i class="fa-brands fa-github"></i> Code
+      </a>
+      <!-- Uncomment and replace NOTEBOOK_NAME.ipynb (and 'main' if your branch differs) -->
+      <!--a class="btn btn-outline-primary my-1 mr-1 " href="https://colab.research.google.com/github/kalyanipatrikar/GNN_molecules/blob/main/NOTEBOOK_NAME.ipynb" target="_blank" rel="noopener">
+        Open in Colab
+      </a-->
+    </div>
+  </div>
+
+  <div class="ml-3">
+    <img src="SW_gnn.png" itemprop="image" alt="GNN architecture schematic">
+  </div>
+</div>
+</div>
+
+    </div>
+  </div>
+</div>
+    </div>
+  </section>
   
  <section id="talks" class="home-section wg-pages" >
     <div class="container">
