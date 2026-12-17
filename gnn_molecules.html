@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="generator" content="Source Themes Academic 4.4.0">
+  <meta name="author" content="Kalyani Patrikar">
+  <meta name="description" content="Graph attention network predicting molecular properties from SMILES: open-source code">
+  <meta name="theme-color" content="#33B38D">
+
+  <title>GNN for Molecular Properties | Kalyani Patrikar</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="academic.min.fb.css">
+
+  <style>
+    .synopsis { max-width: 900px; margin: 0 auto; padding: 100px 15px 60px; }
+    .synopsis h2 { margin-bottom: 0.4rem; }
+    .synopsis h3 { margin-top: 2.2rem; margin-bottom: 0.8rem; font-size: 1.35rem; }
+
+    /* Status badge (same look as the main page) */
+    .status-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem;
+      margin-left: 0.4rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.03em;
+      background: #d1e7dd; color: #0f5132; vertical-align: middle;
+    }
+
+    /* ---------- Block diagram ---------- */
+    .flow-wrap { margin-top: 1.6rem; }
+    .flow-group {
+      border: 1px dashed #b7dccf; border-radius: 8px;
+      padding: 0.9rem 0.9rem 0.6rem; margin-bottom: 0.4rem; position: relative;
+    }
+    .flow-label {
+      font-size: 0.75rem; font-weight: 600; color: #1f7a5e;
+      font-family: SFMono-Regular, Menlo, Consolas, monospace; margin-bottom: 0.6rem;
+    }
+    .flow { display: flex; align-items: stretch; flex-wrap: nowrap; }
+    .stage {
+      flex: 1 1 0; min-width: 0; background: #fff; border: 1px solid #dee2e6;
+      border-top: 3px solid #33B38D; border-radius: 6px; padding: 0.55rem 0.65rem;
+    }
+    .stage.data   { border-top-color: #6c757d; }
+    .stage.output { border-top-color: #1f7a5e; background: rgba(51,179,141,0.07); }
+    .stage-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.2rem; }
+    .stage-body  { font-size: 0.78rem; color: #555; line-height: 1.4; }
+    .arrow {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+      padding: 0 0.35rem; color: #33B38D; font-size: 1.1rem;
+    }
+    .arrow::before { content: "\2192"; }   /* → */
+    .between-groups { text-align: center; color: #33B38D; font-size: 1.1rem; margin: 0.1rem 0 0.4rem; }
+    .between-groups::before { content: "\2193"; }  /* ↓ */
+
+    @media (max-width: 720px) {
+      .flow { flex-direction: column; }
+      .arrow { padding: 0.15rem 0; }
+      .arrow::before { content: "\2193"; }  /* ↓ on narrow screens */
+    }
+
+    /* Results table */
+    .results { font-size: 0.88rem; max-width: 560px; }
+    .results th, .results td { padding: 0.35rem 0.6rem; }
+
+    .synopsis pre {
+      background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px;
+      padding: 1rem; font-size: 0.82rem; overflow-x: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-light fixed-top navbar-expand-lg py-0" id="navbar-main">
+  <div class="container">
+    <a class="navbar-brand" href="/"></a>
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span><i class="fas fa-bars"></i></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item"><a class="nav-link" href="/#about"><span>Home</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="/#projects"><span>Research</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="/#talks"><span>Teaching</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="publications/index.html"><span>Publications</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="synopsis">
+
+  <h2>Graph Neural Network for Molecular Properties <span class="status-badge">Stable</span></h2>
+
+  <!-- ===================== 1. OVERVIEW ===================== -->
+  <h3>Overview</h3>
+  <p>
+    A lightweight graph attention network (GAT) that predicts electronic and optical properties of
+    molecules directly from their SMILES strings. Trained on 1,709 organic chromophores, it predicts the
+    HOMO and LUMO energies, vertical excitation energy, absorption maximum (&lambda;<sub>max</sub>) and
+    ionization potential from molecular structure alone, with no quantum chemical calculation needed at
+    prediction time. On a held-out test set it reaches R<sup>2</sup> of 0.83&ndash;0.91 across these
+    properties. It runs on a standard CPU, so it can screen large sets of candidate molecules in place of
+    expensive DFT calculations.
+  </p>
+
+  <!-- ===================== BLOCK DIAGRAM (no heading) ===================== -->
+  <div class="flow-wrap">
+  <div class="flow-group">
+    <div class="flow-label">Object_Generate.ipynb</div>
+    <div class="flow">
+      <div class="stage data">
+        <div class="stage-title">Dataset</div>
+        <div class="stage-body">Unique_Molecules.csv<br>1,709 SMILES + 8 target properties</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">Featurisation (RDKit)</div>
+        <div class="stage-body">Atoms &rarr; nodes, 137-dim one-hot<br>Bonds &rarr; edges, 12-dim one-hot</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage data">
+        <div class="stage-title">Graph objects</div>
+        <div class="stage-body">molecular_data.pth<br>PyTorch Geometric Data</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="between-groups"></div>
+
+  <div class="flow-group">
+    <div class="flow-label">MoleculeGAT.ipynb</div>
+    <div class="flow">
+      <div class="stage">
+        <div class="stage-title">Graph attention &times; 2</div>
+        <div class="stage-body">GATConv, 164 channels<br>edge-aware, BatchNorm</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">Pooling</div>
+        <div class="stage-body">Global mean pool<br>&rarr; molecule vector</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">Dense head</div>
+        <div class="stage-body">Linear 164 &rarr; 164 &rarr; 1<br>ReLU, BatchNorm</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage output">
+        <div class="stage-title">Prediction</div>
+        <div class="stage-body">HOMO, LUMO, VEE,<br>&lambda;<sub>max</sub>, ionization potential</div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ===================== 2. WORKING ===================== -->
+  <h3>Working</h3>
+
+  <p>
+    <strong>Featurisation.</strong> The first notebook reads the dataset and uses RDKit to turn each SMILES
+    string into a molecular graph. Every atom becomes a node described by a 137-length one-hot vector
+    covering element, formal charge, degree, hybridisation and aromaticity. Every bond becomes an edge
+    with a 12-length vector covering bond type, stereochemistry and ring membership. Each graph is stored
+    as a PyTorch Geometric object together with its target values, and the full set is saved to
+    <code>molecular_data.pth</code>, which takes under two minutes on a CPU.
+  </p>
+
+  <p>
+    <strong>Model and training.</strong> The second notebook builds the network: two graph attention
+    layers in which every atom learns how much weight to give each of its neighbours, with the attention
+    informed by the bond features. Global mean pooling then condenses the atom-level information into one
+    vector per molecule, and a small dense head maps it to the predicted value. A separate model is trained
+    for each property. Targets are scaled with a robust scaler to limit the effect of outliers, and each
+    model is trained with the Adam optimiser and a mean-squared-error loss for 60&ndash;100 epochs on 80%
+    of the data, with fixed random seeds so results are reproducible.
+  </p>
+
+  <!-- ===================== 3. RESULTS AND APPLICATION ===================== -->
+  <h3>Results and Application</h3>
+
+  <p>
+    The trained models predict all five properties accurately on molecules they have not seen during
+    training:
+  </p>
+
+  <table class="table table-sm results">
+    <thead>
+      <tr><th>Property (test set)</th><th>R<sup>2</sup></th><th>MAE</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>HOMO</td><td>0.91</td><td>0.17 eV</td></tr>
+      <tr><td>LUMO</td><td>0.86</td><td>0.11 eV</td></tr>
+      <tr><td>Vertical excitation energy</td><td>0.85</td><td>0.16 eV</td></tr>
+      <tr><td>&lambda;<sub>max</sub></td><td>0.83</td><td>33 nm</td></tr>
+      <tr><td>Ionization potential</td><td>0.85</td><td>0.26 eV</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    <strong>Using it for your own molecules.</strong> Replace the CSV with your own SMILES strings and
+    property columns, update the column list in the first notebook, and run the two notebooks in order.
+    No GPU is needed.
+  </p>
+
+  <pre><code># Python 3.12
+git clone https://github.com/kalyanipatrikar/GNN_molecules.git
+cd GNN_molecules
+pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+pip install -r Requirements.txt
+jupyter notebook
+# 1. Run Object_Generate.ipynb  -> builds molecular_data.pth from the CSV
+# 2. Run MoleculeGAT.ipynb      -> trains one GAT per property and reports test metrics</code></pre>
+
+  <p class="text-muted" style="font-size:0.85rem;">
+    If you use this model, please cite: D. Trivedi, K. Patrikar, A. Mondal,
+    <i>Mol. Syst. Des. Eng.</i> 2024, 9 (12), 1275&ndash;1284.
+    <a href="https://doi.org/10.1039/D4ME00113C" target="_blank" rel="noopener">doi:10.1039/D4ME00113C</a>
+  </p>
+
+</div>
+
+</body>
+</html>
