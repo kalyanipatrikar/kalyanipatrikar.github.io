@@ -28,19 +28,34 @@
    <link rel="alternate" href="/index.xml" type="application/rss+xml" title="">
    
 <style>
-  /* Tech-stack pills */
-  .tech-tags { margin: 0.4rem 0 0.2rem; }
-  .tech-tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    padding: 0.15rem 0.55rem;
-    margin: 0 0.25rem 0.3rem 0;
-    border: 1px solid #ced4da;
-    border-radius: 999px;
-    color: #495057;
-    background: #f8f9fa;
+  /* ---------- Tags: one compact line, clearly not clickable ---------- */
+  .tag-row, .tech-tags, .topic-tags {
+    margin: 0.35rem 0 0.25rem;
+    line-height: 1.7;
   }
-  /* Status badges */
+  .topic-tag, .tech-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 0.05rem 0.45rem;
+    margin: 0 0.15rem 0.2rem 0;
+    border-radius: 3px;
+    border: none;
+    cursor: default;
+    user-select: none;
+  }
+  .topic-tag { background: rgba(51, 179, 141, 0.14); color: #1f7a5e; font-weight: 600; }
+  .tech-tag  { background: #eef0f2; color: #5a6268; }
+
+  /* thin divider between topic and tech groups */
+  .tag-sep {
+    display: inline-block;
+    width: 1px; height: 0.9em;
+    background: #ced4da;
+    margin: 0 0.4rem 0 0.2rem;
+    vertical-align: middle;
+  }
+
+  /* ---------- Status badges (Software panel) ---------- */
   .status-badge {
     display: inline-block;
     font-size: 0.7rem;
@@ -55,21 +70,9 @@
   .status-stable  { background: #d1e7dd; color: #0f5132; }
   .status-active  { background: #fff3cd; color: #664d03; }
   .status-collab  { background: #cfe2ff; color: #084298; }
-  /* Small role / scope line */
-  .sw-note { font-size: 0.85rem; color: #6c757d; font-style: italic; margin-top: 0.2rem; }
 
-  .topic-tags { margin: 0.4rem 0 0.1rem; }
-.topic-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 500;
-  padding: 0.15rem 0.6rem;
-  margin: 0 0.25rem 0.3rem 0;
-  border-radius: 999px;
-  background: rgba(51, 179, 141, 0.12);  /* light tint of #33B38D */
-  color: #1f7a5e;
-}
-  
+  /* ---------- Small role / scope line (Software panel) ---------- */
+  .sw-note { font-size: 0.85rem; color: #6c757d; font-style: italic; margin-top: 0.2rem; }
 </style>
 
   
@@ -246,425 +249,377 @@
     </div>
   </section>
 
-  <section id="projects" class="home-section wg-portfolio   "  >
+<section id="projects" class="home-section wg-portfolio">
     <div class="container">
 <div class="row">
   <div class="col-xs-12 col-md-4 section-heading">
     <h1>Research</h1>
   </div>
-  
+
   <div class="col-xs-12 col-md-8">
-    <div class="isotope projects-container row js-layout-row ">   
+    <div class="isotope projects-container row js-layout-row ">
 
-      <div class="col-12 isotope-item js-id-research js-id-include">
-<div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
-<div class="media-body">
-
-
-    <h3 class="article-title mb-0 mt-0" itemprop="name">
-    Dynamic Disorder an Advantage for OMIECs
-    </h3>
-
-    <!div class="btn-links">
-        <a class="btn btn-outline-primary my-1 mr-1 " href="dd.html" rel="noopener">
-    Synopsis
-  </a> 
-  <a class="btn btn-outline-primary my-1 mr-1 " href="jmcc2026.pdf" target="_blank" rel="noopener">
-    Publication  </a>
-      
-  </div>
-    
-    <div class="article-style" itemprop="articleBody">
-    A model that simulates charge transport in mixed conducting polymers, which exhibit time variant energy landscape
-    </div>
-  
-  <div class="topic-tags">
-    <span class="topic-tag">Quantum Chemistry</span>
-  <span class="topic-tag">Charge Transport</span>
-  <span class="topic-tag">OMIEC</span>
-                          <span class="tech-tag">Physics based Model</span>
-                    <span class="tech-tag">MD</span>
-    </div>
-    
-
-
-  <div class="ml-3">
-      <img src="DDscheme.png" itemprop="image">
-  </div>
-  
-</div>
-      </div>
-
-      
+<!-- ========== Dynamic Disorder (rebuilt) ========== -->
 <div class="col-12 isotope-item js-id-research js-id-include">
 <div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
-<div class="media-body">
-
+  <div class="media-body">
 
     <h3 class="article-title mb-0 mt-0" itemprop="name">
-    Designing High Performing Molecules with AI
+      Dynamic Disorder an Advantage for OMIECs
     </h3>
-    
+
     <div class="article-style" itemprop="articleBody">
-    A novel method to identify and systemetically combine segments with most suitable properties into high performing molecules
+      A model that simulates charge transport in mixed conducting polymers, which exhibit a time-variant energy landscape.
     </div>
 
-                <div class="tech-tags">
-                          <span class="tech-tag">Cheminformatics</span>
-                    <span class="tech-tag">MPNN</span>
+    <div class="tag-row">
+      <span class="topic-tag">Charge Transport</span>
+      <span class="topic-tag">OMIEC</span>
+      <span class="tag-sep"></span>
+      <span class="tech-tag">Quantum Chemistry</span>
+      <span class="tech-tag">MD</span>
+      <span class="tech-tag">Physics based Model</span>
     </div>
-    
+
     <div class="btn-links">
-        <a class="btn btn-outline-primary my-1 mr-1 " href="fragments.html" rel="noopener">
-    Synopsis
-  </a> 
-  <a class="btn btn-outline-primary my-1 mr-1 " href="msde2025.pdf" target="_blank" rel="noopener">
-    Publication  </a>
-      
+      <a class="btn btn-outline-primary my-1 mr-1" href="dd.html" rel="noopener">
+        <i class="fa-solid fa-file-lines"></i> Synopsis
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="jmcc2026.pdf" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf"></i> Publication
+      </a>
+    </div>
   </div>
-     
+
+  <div class="ml-3">
+    <img src="DDscheme.png" itemprop="image">
+  </div>
 </div>
- 
+</div>
+
+<!-- ========== Designing Molecules with AI ========== -->
+<div class="col-12 isotope-item js-id-research js-id-include">
+<div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
+  <div class="media-body">
+
+    <h3 class="article-title mb-0 mt-0" itemprop="name">
+      Designing High Performing Molecules with AI
+    </h3>
+
+    <div class="article-style" itemprop="articleBody">
+      A novel method to identify and systematically combine segments with the most suitable properties into high performing molecules.
+    </div>
+
+    <div class="tag-row">
+      <span class="tech-tag">Cheminformatics</span>
+      <span class="tech-tag">MPNN</span>
+    </div>
+
+    <div class="btn-links">
+      <a class="btn btn-outline-primary my-1 mr-1" href="fragments.html" rel="noopener">
+        <i class="fa-solid fa-file-lines"></i> Synopsis
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="msde2025.pdf" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf"></i> Publication
+      </a>
+    </div>
+  </div>
+
   <!--div class="ml-3">
-      <img src="fragment_method.gif" itemprop="image">
-</div-->
-  
+    <img src="fragment_method.gif" itemprop="image">
+  </div-->
 </div>
 </div>
 
-
+<!-- ========== Non-Fullerene Acceptors ========== -->
 <div class="col-12 isotope-item js-id-research js-id-include">
 <div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
-<div class="media-body">
-
-    <h3 class="article-title mb-0 mt-0" itemprop="name">
-    Design and Evaluation of Non-Fullerene Acceptors
-    </h3>
-
-  <div class="topic-tags">
-  <span class="topic-tag">Multiscale model</span>
-  <span class="topic-tag">OPV</span>
-</div>
-                  <div class="tech-tags">
-                          <span class="tech-tag">Cheminformatics</span>
-                    <span class="tech-tag">DFT</span>
-                                      <span class="tech-tag">xTB</span>
-                                      <span class="tech-tag">kMC</span>
-    </div>
-    
-    <div class="article-style" itemprop="articleBody">
-    A multiscale model combines quantum chemical calculations with kinetic monte carlo based algorithm to calculate solar cell parameters from molecular structures of donor and acceptor.
-    </div>
-  
-    <div class="btn-links">  
-  <a class="btn btn-outline-primary my-1 mr-1 " href="kmc.html" target="_blank" rel="noopener">
-   Synopsis
-  </a>
-  <a class="btn btn-outline-primary my-1 mr-1 " href="publications/jctc2024.pdf" target="_blank" rel="noopener">   
-    Publication
-  </a>
-        <a class="btn btn-outline-primary my-1 mr-1 " href="https://github.com/kalyanipatrikar/kmc_bhj.git" target="_blank" rel="noopener">   
-    Code
-  </a>
-    </div>   
-  </div>
-  
-     
-
- 
-  <div class="ml-3">
-      <img src="BHJmolecules.jpeg" itemprop="image">
-  </div>
-  
-</div>
-</div>
-
-
-     <div class="col-12 isotope-item js-id-collaborative js-id-include">
-   <div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
   <div class="media-body">
 
     <h3 class="article-title mb-0 mt-0" itemprop="name">
-     Neural Network Predicting Molecular Properties    </h3>
-
-    
-    <div class="topic-tags">
-    <span class="topic-tag">Attention Mechanism</span>
-      <span class="topic-tag">Excited State</span>
-  <!--span class="topic-tag">Molecular Properties</span-->
-</div>
-
-                        <div class="tech-tags">
-                          <span class="tech-tag">Cheminformatics</span>
-                    <span class="tech-tag">GCN</span>
-                                          <span class="tech-tag">GAT</span>
-                                          <span class="tech-tag">Random Forest</span>
-    </div>
-
-    <div class="article-style" itemprop="articleBody">
-     A general purpose lightweight graph attention network capable of accurately predicting both electronic and optical properties of molecules, with only molecular structural features as input.
-    </div>  
-
-    
-    <div class="stream-meta article-metadata"> </div>
-    <div class="btn-links"> 
-  <a class="btn btn-outline-primary my-1 mr-1 " href="neuralnetwork.html" target="_blank" rel="noopener">
-        Synopsis
-  </a>
- 
-  <a class="btn btn-outline-primary my-1 mr-1 " href="publications/msde2024.pdf" target="_blank" rel="noopener">
-    Publication
-  </a>
-
-        <a class="btn btn-outline-primary my-1 mr-1 " href="https://github.com/kalyanipatrikar/GNN_molecules.git" target="_blank" rel="noopener">
-    Code
-  </a>
-
-    </div>
-      <!--a class="btn btn-outline-primary my-1 mr-1 " href="publications/SAM_Poster.pdf" target="_blank" rel="noopener">
-    Poster
-  </a--> 
-  </div>
-     
-  <div class="ml-3">
-      <img src="TOC_GNN.png" itemprop="image">
-  </div>
-     
-</div>
-</div>
- 
-      
-<div class="col-12 isotope-item js-id-research js-id-include">
-<div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
-<div class="media-body">
-
-    <h3 class="article-title mb-0 mt-0" itemprop="name">
-    Origin of Contact Resistance in Organic Devices
+      Design and Evaluation of Non-Fullerene Acceptors
     </h3>
 
-      <div class="topic-tags">
-    <span class="topic-tag">Charge Transport</span>
-  <span class="topic-tag">Interfaces</span>
-          <span class="topic-tag">Transistors</span>
-        
-</div>
-  
-            <div class="tech-tags">
-      <span class="tech-tag">TLM</span>
-                    <span class="tech-tag">DFT</span>
-          <span class="tech-tag">Physics based Model</span>
-    </div>
-
-  
     <div class="article-style" itemprop="articleBody">
-    Device characteristics and computational model demonstrate how microscopic phenomenon at organic-inorganic interfaces determine charge injection.
+      A multiscale model combines quantum chemical calculations with a kinetic Monte Carlo algorithm to calculate solar cell parameters from molecular structures of donor and acceptor.
     </div>
 
-    
-    <div class="btn-links">
-        <a class="btn btn-outline-primary my-1 mr-1 " href="ep.html" rel="noopener">
-    Synopsis
-  </a> 
-  <a class="btn btn-outline-primary my-1 mr-1 " href="publications/ami2023.pdf" target="_blank" rel="noopener">
-    Publication  </a>
-      
-  </div>
-     
-</div>
- 
-  <div class="ml-3">
-      <img src="TOC_EP.gif" itemprop="image">
-  </div>
-  
-</div>
-</div>
-
-      <div class="col-12 isotope-item js-id-collaborative js-id-include">
-   <div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
-  <div class="media-body">
-
-    <h3 class="article-title mb-0 mt-0" itemprop="name">
-     Charge Transfer at Functionalised Interfaces
-    </h3>
-
-    
-      <div class="topic-tags">
-    <span class="topic-tag">Charge Transport</span>
-  <span class="topic-tag">Interfaces</span>
-          <span class="topic-tag">Self Assembled Monolayers</span>        
-</div>
-    
-            <div class="tech-tags">
+    <div class="tag-row">
+      <span class="topic-tag">Multiscale model</span>
+      <span class="topic-tag">OPV</span>
+      <span class="tag-sep"></span>
+      <span class="tech-tag">Cheminformatics</span>
       <span class="tech-tag">DFT</span>
-          <span class="tech-tag">Physics based Model</span>
+      <span class="tech-tag">xTB</span>
+      <span class="tech-tag">kMC</span>
     </div>
+
+    <div class="btn-links">
+      <a class="btn btn-outline-primary my-1 mr-1" href="kmc.html" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-lines"></i> Synopsis
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="publications/jctc2024.pdf" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf"></i> Publication
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="https://github.com/kalyanipatrikar/kmc_bhj" target="_blank" rel="noopener">
+        <i class="fa-brands fa-github"></i> Code
+      </a>
+    </div>
+  </div>
+
+  <div class="ml-3">
+    <img src="BHJmolecules.jpeg" itemprop="image">
+  </div>
+</div>
+</div>
+
+<!-- ========== Neural Network ========== -->
+<div class="col-12 isotope-item js-id-collaborative js-id-include">
+<div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
+  <div class="media-body">
+
+    <h3 class="article-title mb-0 mt-0" itemprop="name">
+      Neural Network Predicting Molecular Properties
+    </h3>
+
+    <div class="article-style" itemprop="articleBody">
+      A general purpose lightweight graph attention network capable of accurately predicting both electronic and optical properties of molecules, with only molecular structural features as input.
+    </div>
+
+    <div class="tag-row">
+      <span class="topic-tag">Attention Mechanism</span>
+      <span class="topic-tag">Excited State</span>
+      <span class="tag-sep"></span>
+      <span class="tech-tag">Cheminformatics</span>
+      <span class="tech-tag">GCN</span>
+      <span class="tech-tag">GAT</span>
+      <span class="tech-tag">Random Forest</span>
+    </div>
+
+    <div class="btn-links">
+      <a class="btn btn-outline-primary my-1 mr-1" href="neuralnetwork.html" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-lines"></i> Synopsis
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="publications/msde2024.pdf" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf"></i> Publication
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="https://github.com/kalyanipatrikar/GNN_molecules" target="_blank" rel="noopener">
+        <i class="fa-brands fa-github"></i> Code
+      </a>
+    </div>
+  </div>
+
+  <div class="ml-3">
+    <img src="TOC_GNN.png" itemprop="image">
+  </div>
+</div>
+</div>
+
+<!-- ========== Contact Resistance ========== -->
+<div class="col-12 isotope-item js-id-research js-id-include">
+<div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
+  <div class="media-body">
+
+    <h3 class="article-title mb-0 mt-0" itemprop="name">
+      Origin of Contact Resistance in Organic Devices
+    </h3>
+
+    <div class="article-style" itemprop="articleBody">
+      Device characteristics and a computational model demonstrate how microscopic phenomena at organic-inorganic interfaces determine charge injection.
+    </div>
+
+    <div class="tag-row">
+      <span class="topic-tag">Charge Transport</span>
+      <span class="topic-tag">Interfaces</span>
+      <span class="topic-tag">Transistors</span>
+      <span class="tag-sep"></span>
+      <span class="tech-tag">TLM</span>
+      <span class="tech-tag">DFT</span>
+      <span class="tech-tag">Physics based Model</span>
+    </div>
+
+    <div class="btn-links">
+      <a class="btn btn-outline-primary my-1 mr-1" href="ep.html" rel="noopener">
+        <i class="fa-solid fa-file-lines"></i> Synopsis
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="publications/ami2023.pdf" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf"></i> Publication
+      </a>
+    </div>
+  </div>
+
+  <div class="ml-3">
+    <img src="TOC_EP.gif" itemprop="image">
+  </div>
+</div>
+</div>
+
+<!-- ========== Functionalised Interfaces ========== -->
+<div class="col-12 isotope-item js-id-collaborative js-id-include">
+<div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
+  <div class="media-body">
+
+    <h3 class="article-title mb-0 mt-0" itemprop="name">
+      Charge Transfer at Functionalised Interfaces
+    </h3>
 
     <div class="article-style" itemprop="articleBody">
       Model predicts contact resistance of organic devices with interlayer functionalised interfaces from first principles, also adapted to predict efficiency of plasmonic catalysts.
-    </div>  
-
-
-    <div class="stream-meta article-metadata"> </div>
-    <div class="btn-links"> 
-  <a class="btn btn-outline-primary my-1 mr-1 " href="ife.html" target="_blank" rel="noopener">
-        Synopsis
-  </a>
- 
-  <a class="btn btn-outline-primary my-1 mr-1 " href="publications/prm2024.pdf" target="_blank" rel="noopener">
-    Publication (Devices)
-  </a>
-  <a class="btn btn-outline-primary my-1 mr-1 " href="publications/gayatri.pdf" target="_blank" rel="noopener">
-    Publication (Catalyst)
-  </a>
     </div>
-      <!--a class="btn btn-outline-primary my-1 mr-1 " href="publications/SAM_Poster.pdf" target="_blank" rel="noopener">
-    Poster
-  </a--> 
+
+    <div class="tag-row">
+      <span class="topic-tag">Charge Transport</span>
+      <span class="topic-tag">Interfaces</span>
+      <span class="topic-tag">Self Assembled Monolayers</span>
+      <span class="tag-sep"></span>
+      <span class="tech-tag">DFT</span>
+      <span class="tech-tag">Physics based Model</span>
+    </div>
+
+    <div class="btn-links">
+      <a class="btn btn-outline-primary my-1 mr-1" href="ife.html" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-lines"></i> Synopsis
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="publications/prm2024.pdf" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf"></i> Publication (Devices)
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="publications/gayatri.pdf" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf"></i> Publication (Catalyst)
+      </a>
+    </div>
   </div>
-     
+
   <div class="ml-3">
-      <img src="TOC_ife.png" itemprop="image">
+    <img src="TOC_ife.png" itemprop="image">
   </div>
-     
 </div>
 </div>
 
-      
+<!-- ========== SAM Mechanisms ========== -->
 <div class="col-12 isotope-item js-id-collaborative js-id-include">
-   <div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
+<div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
   <div class="media-body">
 
     <h3 class="article-title mb-0 mt-0" itemprop="name">
-     Mechanisms of Self Assembled Monolayers
+      Mechanisms of Self Assembled Monolayers
     </h3>
-    
-          <div class="topic-tags">
-    <span class="topic-tag">Charge Transport</span>
-  <span class="topic-tag">Transistors</span>
-            <span class="topic-tag">Interfaces</span>
-</div>
-        
-        <div class="tech-tags">
-               <span class="tech-tag">Nanofabrication</span>
-                    <span class="tech-tag">I-V</span>
-          <span class="tech-tag">TLM</span>
-                <span class="tech-tag">DFT</span>
-         <span class="tech-tag">Device Model</span>
-      <span class="tech-tag">KPFM</span>
-           <span class="tech-tag">XPS</span>
-    </div>
 
     <div class="article-style" itemprop="articleBody">
       Exploring the detailed mechanisms at interfaces with SAM reveals its complex role, and the links between molecular properties and device behaviour.
-    </div>  
-
-
-    <div class="stream-meta article-metadata"> </div>
-    <div class="btn-links"> 
-  <a class="btn btn-outline-primary my-1 mr-1 " href="SAM.html" target="_blank" rel="noopener">
-        Synopsis
-  </a>
- 
-  <a class="btn btn-outline-primary my-1 mr-1 " href="publications/jcp2023.pdf" target="_blank" rel="noopener">
-    Publication (DFT)
-  </a>
-  <a class="btn btn-outline-primary my-1 mr-1 " href="publications/ami2021.pdf" target="_blank" rel="noopener">
-    Publication (Devices)
-  </a>
     </div>
-      <!--a class="btn btn-outline-primary my-1 mr-1 " href="publications/SAM_Poster.pdf" target="_blank" rel="noopener">
-    Poster
-  </a--> 
+
+    <div class="tag-row">
+      <span class="topic-tag">Charge Transport</span>
+      <span class="topic-tag">Transistors</span>
+      <span class="topic-tag">Interfaces</span>
+      <span class="tag-sep"></span>
+      <span class="tech-tag">Nanofabrication</span>
+      <span class="tech-tag">I-V</span>
+      <span class="tech-tag">TLM</span>
+      <span class="tech-tag">DFT</span>
+      <span class="tech-tag">Device Model</span>
+      <span class="tech-tag">KPFM</span>
+      <span class="tech-tag">XPS</span>
+    </div>
+
+    <div class="btn-links">
+      <a class="btn btn-outline-primary my-1 mr-1" href="SAM.html" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-lines"></i> Synopsis
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="publications/jcp2023.pdf" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf"></i> Publication (DFT)
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="publications/ami2021.pdf" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf"></i> Publication (Devices)
+      </a>
+    </div>
   </div>
-     
+
   <div class="ml-3">
-      <img src="TOC_SAM.jpeg" itemprop="image">
+    <img src="TOC_SAM.jpeg" itemprop="image">
   </div>
-     
 </div>
 </div>
 
-      
+<!-- ========== Molecular Design ========== -->
 <div class="col-12 isotope-item js-id-research js-id-include">
 <div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
   <div class="media-body">
 
     <h3 class="article-title mb-0 mt-0" itemprop="name">
-  Molecular Design for Rapid Charge Transport
+      Molecular Design for Rapid Charge Transport
     </h3>
 
-          <div class="topic-tags">
-    <span class="topic-tag">Charge Transport</span>
-  <span class="topic-tag">Transistors</span>
-              <span class="topic-tag">Polymers</span>  
-</div>
+    <div class="article-style" itemprop="articleBody">
+      Exploring the effects of molecular structure on charge transport, and the mechanisms involved.
+    </div>
 
-            <div class="tech-tags">      
+    <div class="tag-row">
+      <span class="topic-tag">Charge Transport</span>
+      <span class="topic-tag">Transistors</span>
+      <span class="topic-tag">Polymers</span>
+      <span class="tag-sep"></span>
       <span class="tech-tag">DFT</span>
-          <span class="tech-tag">Nanofabrication</span>
+      <span class="tech-tag">Nanofabrication</span>
       <span class="tech-tag">I-V</span>
     </div>
-    
-    <div class="article-style" itemprop="articleBody">
-    Exploring the effects of molecular structure on charge transport, and the mechanisms involved.
+
+    <div class="btn-links">
+      <a class="btn btn-outline-primary my-1 mr-1" href="thesis/index.html#RE" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-lines"></i> Synopsis
+      </a>
+      <a class="btn btn-outline-primary my-1 mr-1" href="publications/afm2019.pdf" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf"></i> Publication
+      </a>
     </div>
-        
-    <div class="btn-links">  
-  <a class="btn btn-outline-primary my-1 mr-1 " href="thesis/index.html#RE" target="_blank" rel="noopener">
-   Synopsis
-  </a>
-  <a class="btn btn-outline-primary my-1 mr-1 " href="publications/afm2019.pdf" target="_blank" rel="noopener">   
-    Publication
-  </a>
-    </div>   
   </div>
-  
+
   <div class="ml-3">
-      <img src="TOC_RE.png" itemprop="image">
+    <img src="TOC_RE.png" itemprop="image">
   </div>
 </div>
-
 </div>
 
-  <div class="col-12 isotope-item js-id-collaborative js-id-include">
- <div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
+<!-- ========== Si Quantum Dots ========== -->
+<div class="col-12 isotope-item js-id-collaborative js-id-include">
+<div class="media stream-item" itemscope itemtype="http://schema.org/CreativeWork">
   <div class="media-body">
 
     <h3 class="article-title mb-0 mt-0" itemprop="name">
-     Self Assembled Silicon Quantum Dots
+      Self Assembled Silicon Quantum Dots
     </h3>
-    
-          <div class="topic-tags">
-    <span class="topic-tag">High-k</span>
-            <span class="topic-tag">Flash Memory</span>
-</div>
-            <div class="tech-tags">
-          <span class="tech-tag">Nanofabrication</span>
+
+    <div class="article-style" itemprop="articleBody">
+      Growing an array of Si nanostructures on high-<i>k</i> hafnium dioxide as required in scalable flash memories.
+    </div>
+
+    <div class="tag-row">
+      <span class="topic-tag">High-k</span>
+      <span class="topic-tag">Flash Memory</span>
+      <span class="tag-sep"></span>
+      <span class="tech-tag">Nanofabrication</span>
       <span class="tech-tag">AFM</span>
     </div>
-    
-    <div class="article-style" itemprop="articleBody">
-    Growing an array of Si nanostructures on high-<i>k</i> hafnium dioxide as required in scalable flash memories. 
+
+    <div class="btn-links">
+      <a class="btn btn-outline-primary my-1 mr-1" href="HfO2.html" rel="noopener">
+        <i class="fa-solid fa-file-lines"></i> Synopsis
+      </a>
     </div>
-    
-    <div class="btn-links">  
-  <a class="btn btn-outline-primary my-1 mr-1 " href="HfO2.html" rel="noopener">
-   Synopsis
-  </a>
-    </div>   
+  </div>
 
-</div>
   <div class="ml-3">
-      <img src="TOC_Hf.png" itemprop="image">
+    <img src="TOC_Hf.png" itemprop="image">
   </div>
-    
-  </div>
-  </div>
-    
-        </div>
+</div>
 </div>
 
+    </div>
+  </div>
+</div>
+    </div>
   </section>
+  
   <section id="software" class="home-section wg-portfolio">
     <div class="container">
 <div class="row">
