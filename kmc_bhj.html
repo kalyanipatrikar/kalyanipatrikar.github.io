@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="generator" content="Source Themes Academic 4.4.0">
+  <meta name="author" content="Kalyani Patrikar">
+  <meta name="description" content="Multiscale workflow from machine-learned dimer structures to DFT charge transfer integrals and kinetic Monte Carlo electron mobility in non-fullerene acceptors">
+  <meta name="theme-color" content="#33B38D">
+
+  <title>Dimers to Mobility in Non-Fullerene Acceptors | Kalyani Patrikar</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="academic.min.fb.css">
+
+  <style>
+    .synopsis { max-width: 900px; margin: 0 auto; padding: 100px 15px 60px; }
+    .synopsis h2 { margin-bottom: 0.4rem; }
+    .synopsis h3 { margin-top: 2.2rem; margin-bottom: 0.8rem; font-size: 1.35rem; }
+
+    /* Status badge (same look as the main page) */
+    .status-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem;
+      margin-left: 0.4rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.03em;
+      background: #d1e7dd; color: #0f5132; vertical-align: middle;
+    }
+    .status-badge.dev { background: #fff3cd; color: #664d03; }
+
+    /* ---------- Block diagram ---------- */
+    .flow-wrap { margin-top: 1.6rem; }
+    .flow-group {
+      border: 1px dashed #b7dccf; border-radius: 8px;
+      padding: 0.9rem 0.9rem 0.6rem; margin-bottom: 0.4rem; position: relative;
+    }
+    .flow-label {
+      font-size: 0.75rem; font-weight: 600; color: #1f7a5e;
+      font-family: SFMono-Regular, Menlo, Consolas, monospace; margin-bottom: 0.6rem;
+    }
+    .flow { display: flex; align-items: stretch; flex-wrap: nowrap; }
+    .stage {
+      flex: 1 1 0; min-width: 0; background: #fff; border: 1px solid #dee2e6;
+      border-top: 3px solid #33B38D; border-radius: 6px; padding: 0.55rem 0.65rem;
+    }
+    .stage.data   { border-top-color: #6c757d; }
+    .stage.output { border-top-color: #1f7a5e; background: rgba(51,179,141,0.07); }
+    .stage-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.2rem; }
+    .stage-body  { font-size: 0.78rem; color: #555; line-height: 1.4; }
+    .arrow {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+      padding: 0 0.35rem; color: #33B38D; font-size: 1.1rem;
+    }
+    .arrow::before { content: "\2192"; }   /* → */
+    .between-groups { text-align: center; color: #33B38D; font-size: 1.1rem; margin: 0.1rem 0 0.4rem; }
+    .between-groups::before { content: "\2193"; }  /* ↓ */
+
+    @media (max-width: 720px) {
+      .flow { flex-direction: column; }
+      .arrow { padding: 0.15rem 0; }
+      .arrow::before { content: "\2193"; }  /* ↓ on narrow screens */
+    }
+
+    .synopsis pre {
+      background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px;
+      padding: 1rem; font-size: 0.82rem; overflow-x: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-light fixed-top navbar-expand-lg py-0" id="navbar-main">
+  <div class="container">
+    <a class="navbar-brand" href="/"></a>
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span><i class="fas fa-bars"></i></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item"><a class="nav-link" href="/#about"><span>Home</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="/#projects"><span>Research</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="/#talks"><span>Teaching</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="publications/index.html"><span>Publications</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="synopsis">
+
+  <h2>From Dimers to Mobility of Non-Fullerene Acceptors </h2>
+
+  <!-- ===================== 1. OVERVIEW ===================== -->
+  <h3>Overview</h3>
+  <p>
+    A three-step multiscale workflow that estimates the electron mobility of a non-fullerene acceptor
+    (NFA) from its molecular structure. It is built and tested on AQx-2. First, a machine-learned
+    interatomic potential quickly finds the equilibrium structures of molecular pairs (dimers). Next,
+    density functional theory (DFT) gives the electronic coupling between the two molecules in each
+    dimer. Finally, a kinetic Monte Carlo simulation follows an electron hopping through a disordered
+    film built from those couplings and turns its motion into a mobility. The machine-learning step
+    replaces the most expensive part of a conventional workflow, so many more dimer arrangements can be
+    sampled before the DFT stage.
+  </p>
+
+  <!-- ===================== BLOCK DIAGRAM (no heading) ===================== -->
+  <div class="flow-wrap">
+  <div class="flow-group">
+    <div class="flow-label">Configurations/search_dimers.py</div>
+    <div class="flow">
+      <div class="stage data">
+        <div class="stage-title">Fine-tuned MACE</div>
+        <div class="stage-body">MACE-OFF23 (small)<br>retrained on GFN2-xTB data</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">Starting placements</div>
+        <div class="stage-body">Crystal motifs, stacked<br>and random pairs (120)</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">Relaxation</div>
+        <div class="stage-body">FIRE &rarr; LBFGS<br>to 0.03 eV/&Aring;</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage data">
+        <div class="stage-title">Unique minima</div>
+        <div class="stage-body">dimer_*.xyz<br>summary.csv</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="between-groups"></div>
+
+  <div class="flow-group">
+    <div class="flow-label">Dimer_Computations/charge_transfer_integral.py</div>
+    <div class="flow">
+      <div class="stage">
+        <div class="stage-title">Boltzmann selection</div>
+        <div class="stage-body">10 dimers at 300 K<br>weighted by energy</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">DFT &times; 3 (PySCF)</div>
+        <div class="stage-body">B3LYP/def2-SVP<br>dimer + two molecules</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">Projection (DIPRO)</div>
+        <div class="stage-body">LUMO&ndash;LUMO coupling<br>overlap-corrected J<sub>eff</sub></div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage data">
+        <div class="stage-title">Couplings</div>
+        <div class="stage-body">J.txt (eV)<br>couplings.csv</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="between-groups"></div>
+
+  <div class="flow-group">
+    <div class="flow-label">Mobility/random_walk.py + mobility_calculator.py</div>
+    <div class="flow">
+      <div class="stage">
+        <div class="stage-title">Simulation cell</div>
+        <div class="stage-body">800&sup3; lattice, 26 neighbours<br>energetic disorder</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">Marcus hopping</div>
+        <div class="stage-body">Kinetic Monte Carlo<br>400 &times; 6,000 hops</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage data">
+        <div class="stage-title">Trajectories</div>
+        <div class="stage-body">x.npy, time.npy</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage output">
+        <div class="stage-title">Mobility</div>
+        <div class="stage-body">Diffusivity from &lang;x&sup2;&rang;/6t<br>&rarr; &mu; = qD/k<sub>B</sub>T</div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ===================== 2. WORKING ===================== -->
+  <h3>Working</h3>
+
+  <p>
+    <strong>Machine-learned potential.</strong> The general-purpose MACE-OFF23 model is fine-tuned on
+    about 480 AQx-2 structures labelled with GFN2-xTB energies and forces. The structures include trimmed
+    dimers and monomers taken from the crystal structure, alkyl-chain fragments and full-chain dimers.
+    One crystal stacking motif is kept out of training entirely to test how well the model handles
+    packings it has never seen. On that motif, fine-tuning cuts the force error about tenfold compared
+    with the original model.
+  </p>
+
+  <p>
+    <strong>Dimer search.</strong> The search runs many independent geometry optimisations, each from a
+    different starting arrangement of the two molecules. The starts are crystal motifs and slightly
+    perturbed copies of them, face-on stacks with random flip, twist and slide, and fully random
+    orientations. Each start relaxes downhill into the nearest energy minimum. Results are discarded if
+    they do not converge, if the molecules drift apart, or if bonds break or form. Duplicates are found
+    by comparing simple geometric descriptors and then confirmed by a backbone RMSD that accounts for
+    the molecule's symmetry. The 30 lowest-energy unique dimers are written out with their relative
+    energies.
+  </p>
+
+  <p>
+    <strong>Charge transfer integrals.</strong> Ten dimers are chosen from the minima with Boltzmann
+    weights at 300 K, so low-energy arrangements are favoured, and a fixed random seed makes the choice
+    repeatable. Each dimer needs three DFT calculations at B3LYP/def2-SVP: the dimer and each molecule on
+    its own. The LUMO of each molecule is projected onto the dimer's Fock matrix, and the resulting
+    coupling is corrected for the overlap between the two orbitals. Built-in checks confirm that the
+    basis sets line up, that orbitals are normalised and that every calculation converged. A GPU is used
+    automatically when one is available, and finished calculations are cached so an interrupted run
+    can resume where it stopped.
+  </p>
+
+  <p>
+    <strong>Charge transport.</strong> The film is modelled as a large periodic 3D lattice of molecular
+    sites. Each site gets a random energy offset to represent energetic disorder, along with a random
+    displacement and orientation. At every step the electron can hop to any of its 26 neighbours. Each
+    hop's coupling is drawn from the DFT values and scaled by the local displacement and orientation,
+    and the hop rate follows Marcus theory. The kinetic Monte Carlo loop picks a hop according to these
+    rates and advances the clock. The second script turns the stored trajectories into a mean-squared
+    displacement over time, fits a diffusion coefficient to it and converts that to a mobility with the
+    Einstein relation. Because enough trajectories are needed for good statistics, this step is best run
+    on a computing cluster.
+  </p>
+
+  <!-- ===================== 3. RESULTS AND APPLICATION ===================== -->
+  <h3>Results and Application</h3>
+
+  <p>
+    The full workflow runs end to end on AQx-2, and mobility results are being validated. The same
+    pipeline can be applied to other acceptor molecules: fine-tune the potential on structures of the
+    new molecule, then run the three steps in order.
+  </p>
+
+  <pre><code>git clone https://github.com/kalyanipatrikar/kmc_bhj.git
+cd kmc_bhj
+# 1. Configurations/search_dimers.py              -> dimer_*.xyz, summary.csv  (MACE, ASE)
+# 2. Dimer_Computations/charge_transfer_integral.py -> J.txt, couplings.csv   (PySCF)
+# 3. Mobility/random_walk.py                      -> x.npy, time.npy          (cluster recommended)
+#    Mobility/mobility_calculator.py              -> mobility</code></pre>
+
+  <p class="text-muted" style="font-size:0.85rem;">
+    If you use this work, please cite the MACE-OFF paper, PySCF, and: K. Patrikar, D. Patadia,
+    R. Khatua, A. Mondal, <i>From Molecules to Devices: A Multiscale Approach to Evaluating Organic
+    Photovoltaics</i>, <i>J. Chem. Theory Comput.</i>
+    <a href="https://doi.org/10.1021/acs.jctc.4c01029" target="_blank" rel="noopener">doi:10.1021/acs.jctc.4c01029</a>
+  </p>
+
+</div>
+
+</body>
+</html>
