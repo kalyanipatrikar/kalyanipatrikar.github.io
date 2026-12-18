@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="generator" content="Source Themes Academic 4.4.0">
+  <meta name="author" content="Kalyani Patrikar">
+  <meta name="description" content="Charge mobility in disordered conjugated polymers from a 1D model Hamiltonian and master-equation hopping transport: open-source code">
+  <meta name="theme-color" content="#33B38D">
+
+  <title>Charge Mobility in Polymers | Kalyani Patrikar</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="academic.min.fb.css">
+
+  <style>
+    .synopsis { max-width: 900px; margin: 0 auto; padding: 100px 15px 60px; }
+    .synopsis h2 { margin-bottom: 0.4rem; }
+    .synopsis h3 { margin-top: 2.2rem; margin-bottom: 0.8rem; font-size: 1.35rem; }
+
+    /* Status badge (same look as the main page) */
+    .status-badge {
+      display: inline-block; font-size: 0.7rem; font-weight: 600; padding: 0.15rem 0.5rem;
+      margin-left: 0.4rem; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.03em;
+      background: #d1e7dd; color: #0f5132; vertical-align: middle;
+    }
+
+    /* ---------- Block diagram ---------- */
+    .flow-wrap { margin-top: 1.6rem; }
+    .flow-group {
+      border: 1px dashed #b7dccf; border-radius: 8px;
+      padding: 0.9rem 0.9rem 0.6rem; margin-bottom: 0.4rem; position: relative;
+    }
+    .flow-label {
+      font-size: 0.75rem; font-weight: 600; color: #1f7a5e;
+      font-family: SFMono-Regular, Menlo, Consolas, monospace; margin-bottom: 0.6rem;
+    }
+    .flow { display: flex; align-items: stretch; flex-wrap: nowrap; }
+    .stage {
+      flex: 1 1 0; min-width: 0; background: #fff; border: 1px solid #dee2e6;
+      border-top: 3px solid #33B38D; border-radius: 6px; padding: 0.55rem 0.65rem;
+    }
+    .stage.data   { border-top-color: #6c757d; }
+    .stage.output { border-top-color: #1f7a5e; background: rgba(51,179,141,0.07); }
+    .stage-title { font-weight: 600; font-size: 0.88rem; margin-bottom: 0.2rem; }
+    .stage-body  { font-size: 0.78rem; color: #555; line-height: 1.4; }
+    .arrow {
+      flex: 0 0 auto; display: flex; align-items: center; justify-content: center;
+      padding: 0 0.35rem; color: #33B38D; font-size: 1.1rem;
+    }
+    .arrow::before { content: "\2192"; }   /* → */
+    .between-groups { text-align: center; color: #33B38D; font-size: 1.1rem; margin: 0.1rem 0 0.4rem; }
+    .between-groups::before { content: "\2193"; }  /* ↓ */
+
+    /* Alternative transport methods, stacked: the user picks one */
+    .stage-stack { flex: 2 1 0; min-width: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+    .stage-stack .stage { flex: 1 1 auto; }
+    .stack-note { font-size: 0.72rem; color: #1f7a5e; font-weight: 600; text-align: center; }
+
+    @media (max-width: 720px) {
+      .flow { flex-direction: column; }
+      .arrow { padding: 0.15rem 0; }
+      .arrow::before { content: "\2193"; }  /* ↓ on narrow screens */
+    }
+
+    /* Results table */
+    .results { font-size: 0.88rem; max-width: 640px; }
+    .results th, .results td { padding: 0.35rem 0.6rem; }
+
+    /* Result figures */
+    .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 1.2rem; }
+    .figs figure { margin: 0; }
+    .figs img, .fig-wide img { width: 100%; height: auto; border: 1px solid #e1e4e8; border-radius: 6px; }
+    .fig-wide { max-width: 560px; margin: 1rem auto 1.2rem; }
+    .synopsis figcaption { font-size: 0.8rem; color: #666; margin-top: 0.35rem; line-height: 1.4; }
+    @media (max-width: 720px) { .figs { grid-template-columns: 1fr; } }
+
+    .synopsis pre {
+      background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px;
+      padding: 1rem; font-size: 0.82rem; overflow-x: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-light fixed-top navbar-expand-lg py-0" id="navbar-main">
+  <div class="container">
+    <a class="navbar-brand" href="/"></a>
+    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span><i class="fas fa-bars"></i></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbar">
+      <ul class="navbar-nav mr-auto">
+        <li class="nav-item"><a class="nav-link" href="/#about"><span>Home</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="/#projects"><span>Research</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="/#talks"><span>Teaching</span></a></li>
+        <li class="nav-item"><a class="nav-link" href="publications/index.html"><span>Publications</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="synopsis">
+
+  <h2>Charge Mobility in Disordered Polymers </h2>
+
+  <!-- ===================== 1. OVERVIEW ===================== -->
+  <h3>Overview</h3>
+  <p>
+    A Python and Fortran code that calculates how easily charges move through a conjugated polymer,
+    starting from a simple model of a single chain. Each chain is described by a one-dimensional
+    tight-binding Hamiltonian with random (static) disorder in its site energies and couplings. The code
+    finds the localized electronic states of many random chains, computes the hopping rates between them,
+    and solves a master equation for charge transport. It gives the intra-chain mobility in two
+    independent ways, from the steady-state drift under an electric field and from diffusion with the
+    Einstein relation, and extends this to a 3D bulk mobility by adding hops between chains and the
+    chain's persistence length. Every parameter is set in a short text input file, so the effect of
+    disorder, coupling, temperature or chain stiffness can be scanned quickly.
+  </p>
+
+  <!-- ===================== BLOCK DIAGRAM (no heading) ===================== -->
+  <div class="flow-wrap">
+  <div class="flow-group">
+    <div class="flow-label">polymer_intra_chain_mobility.py &middot; repeated for each random chain</div>
+    <div class="flow">
+      <div class="stage data">
+        <div class="stage-title">Input file</div>
+        <div class="stage-body">DEFAULT_INPUT<br>16 parameters + optional V<sub>inter</sub>, P</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">Disordered Hamiltonian</div>
+        <div class="stage-body">1D tight-binding chain<br>LAPACK &rarr; localized states</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">Localization</div>
+        <div class="stage-body">Centroid, localization length<br>and IPR of each state</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">Hopping rates</div>
+        <div class="stage-body">Marcus rates between<br>all pairs of states</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="between-groups"></div>
+
+  <div class="flow-group">
+    <div class="flow-label">Transport &middot; one method chosen in the input</div>
+    <div class="flow">
+      <div class="stage-stack">
+        <div class="stack-note">choose one</div>
+        <div class="stage">
+          <div class="stage-title">Steady state</div>
+          <div class="stage-body">Master equation under field &rarr; drift velocity</div>
+        </div>
+        <div class="stage">
+          <div class="stage-title">Diffusivity</div>
+          <div class="stage-body">Time evolution at zero field &rarr; mean-square displacement</div>
+        </div>
+        <div class="stage">
+          <div class="stage-title">3D</div>
+          <div class="stage-body">Chain diffusivity + inter-chain escape + persistence length</div>
+        </div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage">
+        <div class="stage-title">Ensemble average</div>
+        <div class="stage-body">Over all random chains<br>(fixed seeds, reproducible)</div>
+      </div>
+      <div class="arrow"></div>
+      <div class="stage output">
+        <div class="stage-title">Mobility</div>
+        <div class="stage-body">&mu; in cm<sup>2</sup>V<sup>&minus;1</sup>s<sup>&minus;1</sup><br>intra-chain or 3D</div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ===================== 2. WORKING ===================== -->
+  <h3>Working</h3>
+
+  <p>
+    <strong>Model chain.</strong> A polymer chain is a line of repeat units, each with an on-site energy
+    &alpha; and a coupling &beta; to its neighbour. Static disorder is added by drawing every on-site energy
+    and coupling from a Gaussian distribution with widths &sigma;<sub>&alpha;</sub> and
+    &sigma;<sub>&beta;</sub>, with open or periodic chain ends. Diagonalising this Hamiltonian with LAPACK
+    gives states that are localized over a few repeat units by the disorder. For each state the code
+    records its energy, its centre along the chain, its localization length and its inverse
+    participation ratio (IPR).
+  </p>
+
+  <p>
+    <strong>Hopping rates.</strong> Charges hop between localized states at Marcus-type rates. The
+    coupling between two states comes from dynamic disorder (thermal fluctuations of the site energies
+    and couplings) projected onto the overlap of the two states. The reorganization energy of each hop
+    scales with how localized the two states are. An applied field shifts the energy difference by the
+    field times the distance between state centres. Holes and electrons are both supported.
+  </p>
+
+  <p>
+    <strong>Mobility.</strong> Three routes are available. In the <em>steady-state</em> method the master
+    equation is solved directly for the occupation of each state under a field; the net drift velocity
+    divided by the field gives the mobility. In the <em>diffusivity</em> method a charge starts in a
+    low-energy state near the chain centre at zero field and the master equation is integrated in time;
+    the slope of the mean-square displacement gives the diffusion coefficient D, and
+    &mu; = qD/k<sub>B</sub>T. The <em>3D</em> method averages the chain diffusivity over all chains,
+    calculates the rate at which a charge escapes to a neighbouring chain through an inter-chain coupling
+    V<sub>inter</sub> (Troisi &amp; Burke, 2025), and combines the two with a worm-like chain of
+    persistence length P (Carbone &amp; Troisi, 2014) to give the bulk 3D mobility.
+  </p>
+
+  <p>
+    <strong>Implementation.</strong> The numerically heavy steps (Hamiltonian, localization, hopping rates
+    and steady-state solver) are written in Fortran 90 and compiled into Python modules with
+    <code>numpy.f2py</code> and the Intel compiler. A Python driver reads the input, loops over random
+    chains with fixed seeds, and runs the transport step. All intermediate results (state energies,
+    coefficients, rates, occupations) are written to an output folder for inspection.
+  </p>
+
+  <!-- ===================== 3. RESULTS AND APPLICATION ===================== -->
+  <h3>Results and Application</h3>
+
+  <p>
+    The test examples scan the static energetic disorder &sigma;<sub>&alpha;</sub> from 0.07 to 0.12 eV for
+    two coupling strengths &beta; (20 random chains per point, holes, 300 K). Both methods show the
+    mobility falling steeply as disorder grows, and a stronger coupling gives a much higher mobility.
+    The two independent methods agree closely at low disorder, which is a useful internal check:
+  </p>
+
+  <div class="figs">
+    <figure>
+      <img src="mobility_steady_state.png" alt="Steady-state mobility versus static energetic disorder for beta = 0.05 and 0.1 eV">
+      <figcaption>Steady-state method: mobility vs &sigma;<sub>&alpha;</sub> for &beta; = 0.05 and 0.1 eV.</figcaption>
+    </figure>
+    <figure>
+      <img src="mobility_diffusivity.png" alt="Mobility from diffusivity versus static energetic disorder for beta = 0.05 and 0.1 eV">
+      <figcaption>Diffusivity method: mobility vs &sigma;<sub>&alpha;</sub> for &beta; = 0.05 and 0.1 eV.</figcaption>
+    </figure>
+  </div>
+
+  <table class="table table-sm results">
+    <thead>
+      <tr><th>Case (&beta; = 0.1 eV)</th><th>Steady state</th><th>Diffusivity</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>&sigma;<sub>&alpha;</sub> = 0.07 eV</td><td>&asymp; 4.6</td><td>&asymp; 4.4</td></tr>
+      <tr><td>&sigma;<sub>&alpha;</sub> = 0.09 eV</td><td>&asymp; 0.4</td><td>&asymp; 0.7</td></tr>
+      <tr><td>&sigma;<sub>&alpha;</sub> = 0.12 eV</td><td>&asymp; 0.01</td><td>&asymp; 0.09</td></tr>
+    </tbody>
+  </table>
+  <p class="text-muted" style="font-size:0.8rem; margin-top:-0.6rem;">
+    Mobility in cm<sup>2</sup>V<sup>&minus;1</sup>s<sup>&minus;1</sup>, read from the plots above.
+  </p>
+
+  <p>
+    The 3D example shows how chain stiffness and inter-chain coupling control the bulk mobility. Stiff
+    chains (large P) approach the rigid-rod limit, where the bulk mobility is one third of the chain
+    mobility; flexible chains with weak inter-chain coupling fall towards the Gaussian-chain limit.
+  </p>
+
+  <figure class="fig-wide">
+    <img src="mu3d_vs_persistence.png" alt="3D mobility versus persistence length for three inter-chain couplings, with rigid and Gaussian chain limits">
+    <figcaption>3D mobility vs persistence length P for V<sub>inter</sub> = 0.001, 0.01 and 0.03 eV, with
+      the rigid-chain (dashed) and Gaussian-chain (dotted) limits.</figcaption>
+  </figure>
+
+  <p>
+    <strong>Using it for your own polymer.</strong> Set the chain parameters (&alpha;, &beta;, disorder,
+    reorganization energy, temperature, field, repeat-unit length, carrier type) in the input file,
+    choose the property, and run the main script. The sweep scripts in <code>TestExample</code> show how
+    to scan a parameter and plot the result.
+  </p>
+
+  <pre><code># Python 3.12, Intel oneAPI (ifx + MKL), Linux or WSL
+git clone https://github.com/suryodayprodhan/liverpool_code_project.git
+cd liverpool_code_project
+pip install numpy scipy matplotlib meson ninja
+source /opt/intel/oneapi/setvars.sh
+./f2py_compile.sh                                 # builds the Fortran modules
+python polymer_intra_chain_mobility.py            # runs DEFAULT_INPUT
+python polymer_intra_chain_mobility.py my_input   # or your own input file
+# Property line in the input: mobility_steady_state | mobility_diffusivity | mobility_3d
+# Results: mobility_list.dat (intra-chain) or mobility_3d.dat (3D)</code></pre>
+
+
+
+</div>
+
+</body>
+</html>
